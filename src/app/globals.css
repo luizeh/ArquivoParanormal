@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Tokens visuais: preto profundo, monocromático, tipografia Inter + Plus Jakarta Sans. */
+@theme {
+  --color-bg: #000;
+  --color-bg-soft: #08090c;
+  --color-surface: #0e1014;
+  --color-surface-2: #15181e;
+  --color-surface-3: #1c2028;
+  --color-line: #ffffff1a;
+  --color-line-strong: #ffffff2e;
+  --color-ink: #fff;
+  --color-muted: #a2a8b4;
+  --color-faint: #767d8b;
+  --color-accent: #d4d8de;
+  --color-success: #34d399;
+  --color-danger: #fb7185;
+  --color-warning: #fbbf24;
+  --color-info: #60a5fa;
+  --color-cyan: #22d3ee;
+  --color-violet: #a78bfa;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px #0006, 0 12px 40px -20px #000000b3;
+  --shadow-glow: 0 0 0 1px #ffffff2e, 0 18px 60px -24px #ffffff29;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.45s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.3s var(--ease-out-soft) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10rem, #ffffff0d, transparent 70%),
+    linear-gradient(var(--color-bg), var(--color-bg-soft));
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #ffffff33;
+}
+
+:focus-visible {
+  outline: 2px solid #ffffffb3;
+  outline-offset: 2px;
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+}
+
+@utility label {
+  @apply mb-1.5 block text-[0.8rem] font-medium text-muted;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-line bg-bg-soft px-3.5 py-2.5 text-sm text-ink placeholder:text-faint transition-colors duration-150 outline-none hover:border-line-strong focus:border-white/40 focus:bg-surface disabled:opacity-50;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 ease-[var(--ease-out-soft)] disabled:pointer-events-none disabled:opacity-40 select-none;
+}
+
+@utility btn-primary {
+  @apply btn bg-white text-black hover:bg-accent active:scale-[0.98];
+}
+
+@utility btn-secondary {
+  @apply btn border border-line-strong bg-surface-2 text-ink hover:border-white/40 hover:bg-surface-3;
+}
+
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-white/5 hover:text-ink;
+}
+
+@utility btn-danger {
+  @apply btn border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20;
+}
+
+@utility btn-sm {
+  @apply px-3 py-1.5 text-xs rounded-lg;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-muted;
+}
+
+@utility eyebrow {
+  @apply text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-faint;
+}
+
+@utility prose-text {
+  @apply whitespace-pre-wrap text-[0.95rem] leading-relaxed text-ink/90;
+}
+
+@layer components {
+  textarea.input {
+    @apply min-h-28 resize-y leading-relaxed;
+  }
+  select.input {
+    @apply appearance-none pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a2a8b4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+}
+
+/* Mesa de dados: rótulos sobre os dados e fundo da sala */
+.dice-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 2.1rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #ffffff2e;
+  border-radius: 999px;
+  background: #000000b8;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.35s var(--ease-out-soft),
+    scale 0.45s var(--ease-out-soft);
+  will-change: transform;
+}
+.dice-label.is-visible {
+  opacity: 1;
+  scale: 1;
+}
+.dice-room-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, #1a1420 0%, #0a090d 55%, #000 100%);
+}
